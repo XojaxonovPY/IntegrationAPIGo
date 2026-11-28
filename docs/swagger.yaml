@@ -1,0 +1,109 @@
+definitions:
+  schema.CurrencyResponse:
+    properties:
+      id:
+        type: integer
+      price:
+        type: number
+      ticker:
+        type: string
+      timestamp:
+        type: integer
+    type: object
+info:
+  contact: {}
+paths:
+  /get/all/prices:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/schema.CurrencyResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+  /get/filtered/prices:
+    get:
+      parameters:
+      - description: Ticker name (btc_usd, eth_usd)
+        in: query
+        name: ticker
+        required: true
+        type: string
+      - description: Unix time will be
+        format: int64
+        in: query
+        name: start_time
+        required: true
+        type: integer
+      - description: Unix time will be
+        format: int64
+        in: query
+        name: end_time
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/schema.CurrencyResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+  /get/latest/prices:
+    get:
+      parameters:
+      - description: Ticker name (btc_usd, eth_usd)
+        in: query
+        name: ticker
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/schema.CurrencyResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+swagger: "2.0"

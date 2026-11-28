@@ -1,0 +1,9 @@
+.idea
+.vscode
+.env
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.db
